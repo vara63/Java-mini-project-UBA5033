@@ -1,0 +1,62 @@
+import java.util.Scanner;
+
+class ATM {
+    double balance = 1000;
+
+    void checkBalance() {
+        System.out.println("Balance: ₹" + balance);
+    }
+
+    void deposit(double amt) {
+        balance += amt;
+        System.out.println("Deposited: ₹" + amt);
+    }
+
+    void withdraw(double amt) {
+        if (amt > balance) {
+            System.out.println("Insufficient balance");
+        } else {
+            balance -= amt;
+            System.out.println("Withdrawn: ₹" + amt);
+        }
+    }
+}
+
+public class ATMproject {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        ATM obj = new ATM();
+
+        int choice;
+
+        do {
+            System.out.println("\n1.Check  2.Deposit  3.Withdraw  4.Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    obj.checkBalance();
+                    break;
+                case 2:
+                    System.out.print("Enter amount: ");
+                    obj.deposit(sc.nextDouble());
+                    break;
+                case 3:
+                    System.out.print("Enter amount: ");
+                    obj.withdraw(sc.nextDouble());
+                    break;
+                case 4:
+                    System.out.println("Thank you!");
+                    break;
+                default:
+                    System.out.println("Invalid choice");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
+
